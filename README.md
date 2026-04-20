@@ -1,6 +1,9 @@
 # Leasing Management System (CS489 Final Exam)
 
-Spring Boot + JPA + PostgreSQL backend for the CS489 final exam apartment leasing problem.
+## Project Overview
+
+This project is a CS489 Final Exam backend application.
+It provides an Apartment Leasing Management REST API built with Spring Boot, JPA, and PostgreSQL.
 
 ## Tech Stack
 
@@ -16,25 +19,46 @@ Spring Boot + JPA + PostgreSQL backend for the CS489 final exam apartment leasin
 ```text
 src/main/java/com/aspd/finalexam/leasing_management_system
 ├── config
+│   └── OpenApiConfig.java
 ├── controller
+│   ├── ApartmentController.java
+│   ├── LeaseController.java
+│   └── RevenueController.java
 ├── dto
+│   ├── AddressDto.java
+│   ├── ApartmentResponseDto.java
+│   ├── ApartmentSummaryDto.java
+│   ├── LeaseCreateRequestDto.java
+│   ├── LeaseResponseDto.java
+│   ├── RevenueResponseDto.java
+│   └── TenantSummaryDto.java
 ├── model
+│   ├── Address.java
+│   ├── Apartment.java
+│   ├── Lease.java
+│   └── Tenant.java
 ├── repository
+│   ├── AddressRepository.java
+│   ├── ApartmentRepository.java
+│   ├── LeaseRepository.java
+│   └── TenantRepository.java
 ├── service
+│   ├── ApartmentService.java
+│   ├── LeaseService.java
+│   └── RevenueService.java
 └── LeasingManagementSystemApplication.java
 ```
 
 ## Database Setup (PostgreSQL)
 
-1. Create database:
-   - `leasing_db`
-2. Update credentials in `src/main/resources/application.properties` if needed:
-   - `spring.datasource.url=jdbc:postgresql://localhost:5432/leasing_db`
-   - `spring.datasource.username=postgres`
-   - `spring.datasource.password=postgres`
-3. App uses:
-   - `spring.jpa.hibernate.ddl-auto=create`
-   - `src/main/resources/data.sql` for loading the required sample exam data.
+- Create database: `leasing_db`
+- Update credentials in `src/main/resources/application.properties` if needed:
+  - `spring.datasource.url=jdbc:postgresql://localhost:5432/leasing_db`
+  - `spring.datasource.username=postgres`
+  - `spring.datasource.password=postgres`
+- The app uses:
+  - `spring.jpa.hibernate.ddl-auto=create`
+  - `src/main/resources/data.sql` to load exam sample data
 
 ## Run the Application
 
@@ -51,29 +75,56 @@ java -jar target/leasing-management-system-0.0.1-SNAPSHOT.jar
 
 ## Swagger / OpenAPI
 
-- Swagger UI: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+- Swagger UI: [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
 - OpenAPI JSON: [http://localhost:8080/api-docs](http://localhost:8080/api-docs)
 
-## Required API Endpoints
+## Precise Exam Workflow
 
-1. Get apartments for a given state (sorted by propertyName ASC, then size ASC, with full address):
-   - `GET /api/apartments?state=IL`
-
-2. Get all leases (sorted by leaseNumber ASC, includes apartment + tenant data):
-   - `GET /api/leases`
-
-3. Get projected total revenue by state:
-   - `GET /api/revenue?state=IL`
-
-4. Add/register a new lease for a given apartmentId and tenantId:
-   - `POST /api/leases/apartments/{apartmentId}/tenants/{tenantId}`
-   - Example body:
+- Start PostgreSQL and ensure `leasing_db` exists.
+- Verify datasource settings in `src/main/resources/application.properties`.
+- Run the app with `./mvnw spring-boot:run`.
+- Open Swagger UI at [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html).
+- Execute required endpoints:
+  - `GET /api/apartments?state=IL`
+  - `GET /api/leases`
+  - `GET /api/revenue?state=IL`
+  - `POST /api/leases/apartments/1/tenants/2`
+- Use this POST body:
 
 ```json
 {
   "leaseNumber": "PJ692-74582",
   "startDate": "2026-04-20",
-  "endDate": "2027-04-19",
+  "endDate": "2026-04-20",
+  "monthlyRentalRate": 1255.00
+}
+```
+
+- Capture required evidence and place all images in `screenshots/`.
+- Zip the full project folder for submission.
+
+## Required API Endpoints
+
+### 1) Apartments by State
+- `GET /api/apartments?state=IL`
+- Sorted by `propertyName` (ASC), then `size` (ASC), including full address.
+
+### 2) All Leases
+- `GET /api/leases`
+- Sorted by `leaseNumber` (ASC), including apartment and tenant data.
+
+### 3) Revenue by State
+- `GET /api/revenue?state=IL`
+- Returns projected total revenue for leases in the given state.
+
+### 4) Create Lease
+- `POST /api/leases/apartments/{apartmentId}/tenants/{tenantId}`
+
+```json
+{
+  "leaseNumber": "PJ692-74582",
+  "startDate": "2026-04-20",
+  "endDate": "2026-04-20",
   "monthlyRentalRate": 1255.00
 }
 ```
@@ -85,20 +136,22 @@ java -jar target/leasing-management-system-0.0.1-SNAPSHOT.jar
 - Tenants: 2
 - Leases: 4
 
-Data is loaded from `data.sql` to match the exam-provided dataset.
+Data is loaded from `src/main/resources/data.sql`.
 
-## Submission Notes (Manual Work Required)
+## Screenshots
 
-Keep a folder named `screenshots` at project root (already present in this project).  
-Add your required evidential screenshots (PNG/JPG), including:
+All required screenshots are included in the `screenshots/` folder:
 
-- Apartments-by-state API result
-- All leases API result
-- Revenue-by-state API result
-- POST add new lease API result
-- Database table screenshot(s)
-- Swagger/OpenAPI page screenshot
+- Domain model
+- Apartments by state
+- All leases
+- Revenue
+- Create lease
+- Database tables
+- Swagger
 
-Also add your UML domain model image file to the project (recommended location: `screenshots`).
+## Submission Notes
 
-When done, zip the entire project folder (including `screenshots`) for submission.
+- Keep all evidence images in `screenshots/` (PNG/JPG).
+- Include the UML/domain model image in `screenshots/`.
+- Submit the zipped full project folder.
